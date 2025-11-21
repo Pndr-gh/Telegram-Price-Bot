@@ -64,16 +64,19 @@ currencyDc = None
 tmp = None
 @bot.message_handler(commands= ['start'])
 def start_handle(message):
-    bot.send_message(message.chat.id, "سلام به PndrBot خوش اومدی!😁", reply_markup= main_menu())
+    bot.send_message(message.chat.id, "سلام به PriceBot خوش اومدی!😁", reply_markup= main_menu())
     userMessage = message.message_id
+
 @bot.callback_query_handler()
 def button_answer(call):
     user_id = call.from_user.id
+    chat_id = call.message
     if call.data == "currencyP":
         pricesDc = data_finder.find_price_1()
         tmp = ''
         for x in pricesDc:
             tmp += x + " : " + pricesDc[x] + '\n \n'
+        
         bot.edit_message_text(chat_id= call.message.chat.id, message_id= call.message.message_id, text= tmp, reply_markup=Menu1())
     elif call.data == "cryptoP":
         pricesDc = data_finder.find_price_2()

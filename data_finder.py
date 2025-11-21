@@ -20,12 +20,14 @@ def find_price_2():
     r = requests.get("https://coinmarketcap.com/all/views/all/")
     soup = BeautifulSoup(r.text, "html.parser")
     soup.find("div", attrs= {"class": "cmc-table__table-wrapper-outer"})
+    rows = soup.find_all("tr")
+    # print(rows[3].find("td", attrs= {'class' : 'cmc-table__cell cmc-table__cell--sortable cmc-table__cell--right cmc-table__cell--sort-by__price'}).text)
 
     rows = soup.find_all("tr")
     i = 3
     currecyDc = dict()
-    while i < 20:
-        priceContainer = rows[i].find('td', attrs= {"class": "cmc-table__cell cmc-table__cell--sortable cmc-table__cell--right cmc-table__cell--sort-by__price"}).text
+    while i < 13:
+        priceContainer = rows[i].find('td', attrs= {"class": 'cmc-table__cell cmc-table__cell--sortable cmc-table__cell--right cmc-table__cell--sort-by__price'}).text
         nameContainer = rows[i].find('td', attrs= {"class": "cmc-table__cell cmc-table__cell--sticky cmc-table__cell--sortable cmc-table__cell--left cmc-table__cell--sort-by__name"}).text
         tmp = re.search(r'[A-Z][a-z]+', nameContainer)
         nameContainer = (tmp.group() if tmp else nameContainer[len(nameContainer) // 2 :])
